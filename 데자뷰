@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="ko"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>데자뷰</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+<style> * { box-sizing: border-box; margin: 0; padding: 0; } html, body { width: 100%; min-height: 100%; background-color: #ffffff; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; overflow: hidden; cursor: default; user-select: none; -webkit-user-select: none; } .canvas { position: relative; width: 100%; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 8vw; } .content { position: relative; width: 100%; max-width: 1040px; display: flex; flex-direction: column; gap: clamp(32px, 6vw, 72px); } .layer-wrap { position: relative; display: inline-block; width: fit-content; max-width: 100%; } .title { font-size: clamp(2rem, 5.8vw, 4.75rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; color: #222222; position: relative; z-index: 2; } .definition { font-size: clamp(1.25rem, 3.6vw, 2.95rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.55; color: #d94e3b; position: relative; z-index: 2; word-break: keep-all; } .prefix { color: #222222; margin-right: 0.15em; } .echo { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; will-change: transform, opacity; } .echo.active { opacity: 0.18; } .echo-2.active { opacity: 0.09; } @keyframes pulseDejaVu { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 20% { transform: translate(12px, -6px) scale(1.015); opacity: 0.26; } 60% { transform: translate(-8px, 5px) scale(1.03); opacity: 0.12; } 100% { transform: translate(0, 0) scale(1.05); opacity: 0; } } .pulse { animation: pulseDejaVu 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; } @media (max-width: 600px) { .canvas { padding: 8vw 7vw; } .content { gap: 40px; } .title { font-size: clamp(2rem, 8vw, 3rem); } .definition { font-size: clamp(1.2rem, 5vw, 1.8rem); line-height: 1.6; } .definition br { display: none; } } @media (prefers-reduced-motion: reduce) { .echo { transition: none; } .pulse { animation-duration: 0.01ms; } } </style>
+
+</head>
+
+<body>
+
+<main class="canvas" id="canvas">
+
+<div class="content">
+
+<div class="layer-wrap">
+
+  <h1 class="title">데자뷰? &gt;.&lt;라는 것은</h1>
+
+  <div class="title echo echo-1" aria-hidden="true">
+    데자뷰? &gt;.&lt;라는 것은
+  </div>
+
+  <div class="title echo echo-2" aria-hidden="true">
+    데자뷰? &gt;.&lt;라는 것은
+  </div>
+
+</div>
+
+<div class="layer-wrap">
+
+  <p class="definition">
+    <span class="prefix">ㄴ</span>기시(旣視)체험, 기시감(체험하지 못한 상황 앞에서<br />
+    이미 체험한 것처럼 느껴지는 현상)
+  </p>
+
+  <div class="definition echo echo-1" aria-hidden="true">
+    <span class="prefix">ㄴ</span>기시(旣視)체험, 기시감(체험하지 못한 상황 앞에서<br />
+    이미 체험한 것처럼 느껴지는 현상)
+  </div>
+
+  <div class="definition echo echo-2" aria-hidden="true">
+    <span class="prefix">ㄴ</span>기시(旣視)체험, 기시감(체험하지 못한 상황 앞에서<br />
+    이미 체험한 것처럼 느껴지는 현상)
+  </div>
+
+</div>
+
+
+</div>
+
+</main>
+
+<script> const echo1List = document.querySelectorAll('.echo-1'); const echo2List = document.querySelectorAll('.echo-2'); let resetTimer; function applyEcho(xRatio, yRatio) { const dx1 = xRatio * 14; const dy1 = yRatio * 10; const dx2 = xRatio * 28; const dy2 = yRatio * 18; echo1List.forEach(el => { el.classList.add('active'); el.style.transform = `translate(${dx1}px, ${dy1}px)`; }); echo2List.forEach(el => { el.classList.add('active'); el.style.transform = `translate(${dx2}px, ${dy2}px)`; }); clearTimeout(resetTimer); resetTimer = setTimeout(() => { echo1List.forEach(el => { el.classList.remove('active'); el.style.transform = 'translate(0, 0)'; }); echo2List.forEach(el => { el.classList.remove('active'); el.style.transform = 'translate(0, 0)'; }); }, 450); } function triggerPulse() { document.querySelectorAll('.echo').forEach(el => { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }); } window.addEventListener('mousemove', (e) => { const xRatio = (e.clientX / window.innerWidth - 0.5) * 2; const yRatio = (e.clientY / window.innerHeight - 0.5) * 2; applyEcho(xRatio, yRatio); }); window.addEventListener('click', triggerPulse); window.addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); triggerPulse(); } }); // 모바일 터치 지원 window.addEventListener('touchmove', (e) => { const touch = e.touches[0]; if (!touch) return; const xRatio = (touch.clientX / window.innerWidth - 0.5) * 2; const yRatio = (touch.clientY / window.innerHeight - 0.5) * 2; applyEcho(xRatio, yRatio); }, { passive: true }); window.addEventListener('touchstart', triggerPulse, { passive: true }); </script>
+
+</body> </html>
